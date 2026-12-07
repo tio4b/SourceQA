@@ -1,0 +1,19 @@
+services:
+  app:
+    environment:
+      GRAPH_MODE: full
+      LANGSMITH_PROJECT: sourceqa-full
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://vllm:8000/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-local-vllm}
+      LLM_MODEL: ${LLM_MODEL:-meta-llama/Llama-3.1-8B-Instruct}
+    depends_on:
+      - qdrant
+  vllm:
+    image: vllm/vllm-openai:latest
+    profiles: ["local-llm"]
+    command: >
+      --model meta-llama/Llama-3.1-8B-Instruct
+      --host 0.0.0.0
+      --port 8000
+    ports:
+      - "8010:8000"
