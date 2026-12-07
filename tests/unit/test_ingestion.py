@@ -1,16 +1,11 @@
-from pathlib import Path
-
+from sourceqa.config import Settings
 from sourceqa.ingestion.chunking import chunk_documents
 from sourceqa.ingestion.loader import load_markdown_documents
 from sourceqa.ingestion.metadata import normalize_metadata
 
 
-def corpus_path() -> Path:
-    return Path(__file__).resolve().parents[2] / "data" / "starter_corpus"
-
-
 def test_loader_reads_markdown_corpus() -> None:
-    documents = load_markdown_documents(corpus_path())
+    documents = load_markdown_documents(Settings().corpus_path)
     assert len(documents) >= 10
     assert any(document.metadata["doc_id"] == "faq-access-mfa" for document in documents)
 
@@ -18,7 +13,7 @@ def test_loader_reads_markdown_corpus() -> None:
 def test_chunk_documents_assigns_chunk_ids() -> None:
     documents = [
         normalize_metadata(document)
-        for document in load_markdown_documents(corpus_path())
+        for document in load_markdown_documents(Settings().corpus_path)
     ]
     chunks = chunk_documents(documents, chunk_size=180, chunk_overlap=20)
     assert chunks

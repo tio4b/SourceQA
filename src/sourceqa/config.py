@@ -10,7 +10,7 @@ from typing import Literal, Self
 from pydantic import BaseModel, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from sourceqa.service_config import SERVICE_CONFIG, repo_root
+from sourceqa.service_config import SERVICE_CONFIG
 
 
 class SecretSettings(BaseSettings):
@@ -40,10 +40,6 @@ class Settings(BaseModel):
     embedding_size: int = SERVICE_CONFIG.embedding_size
     corpus_path: Path = Field(default=SERVICE_CONFIG.corpus_path)
     eval_dataset_path: Path = Field(default=SERVICE_CONFIG.eval_dataset_path)
-
-    @property
-    def repo_root(self) -> Path:
-        return repo_root()
 
     @model_validator(mode="after")
     def use_together_key_as_llm_fallback(self) -> Self:

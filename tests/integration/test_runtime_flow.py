@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from sourceqa.config import Settings
 from sourceqa.runtime import create_runtime
 
@@ -7,13 +5,12 @@ from sourceqa.runtime import create_runtime
 def test_runtime_ingest_and_answer() -> None:
     settings = Settings(
         qdrant_url=":memory:",
-        corpus_path=Path(__file__).resolve().parents[2] / "data" / "starter_corpus",
         graph_mode="core",
         llm_model="offline-rule-based",
     )
     runtime = create_runtime(settings=settings)
     ingest_result = runtime.ingest(recreate_collection=True)
-    assert ingest_result["documents"] >= 10
+    assert ingest_result["documents"] == 22
 
     response = runtime.answer(
         session_id="integration-test",
@@ -28,7 +25,6 @@ def test_runtime_ingest_and_answer() -> None:
 def test_runtime_clarifies_ambiguous_question() -> None:
     settings = Settings(
         qdrant_url=":memory:",
-        corpus_path=Path(__file__).resolve().parents[2] / "data" / "starter_corpus",
         graph_mode="core",
         llm_model="offline-rule-based",
     )
@@ -47,7 +43,6 @@ def test_runtime_clarifies_ambiguous_question() -> None:
 def test_runtime_answer_uses_grounded_fact_in_offline_mode() -> None:
     settings = Settings(
         qdrant_url=":memory:",
-        corpus_path=Path(__file__).resolve().parents[2] / "data" / "starter_corpus",
         graph_mode="core",
         llm_model="offline-rule-based",
     )
@@ -67,7 +62,6 @@ def test_runtime_answer_uses_grounded_fact_in_offline_mode() -> None:
 def test_runtime_prefers_relevant_sentence_within_document() -> None:
     settings = Settings(
         qdrant_url=":memory:",
-        corpus_path=Path(__file__).resolve().parents[2] / "data" / "starter_corpus",
         graph_mode="core",
         llm_model="offline-rule-based",
     )
@@ -92,7 +86,6 @@ def test_runtime_prefers_relevant_sentence_within_document() -> None:
 def test_runtime_uses_heading_context_for_sentence_selection() -> None:
     settings = Settings(
         qdrant_url=":memory:",
-        corpus_path=Path(__file__).resolve().parents[2] / "data" / "starter_corpus",
         graph_mode="core",
         llm_model="offline-rule-based",
     )
@@ -119,7 +112,6 @@ def test_runtime_uses_heading_context_for_sentence_selection() -> None:
 def test_reindex_path_can_recreate_collection_twice() -> None:
     settings = Settings(
         qdrant_url=":memory:",
-        corpus_path=Path(__file__).resolve().parents[2] / "data" / "starter_corpus",
         graph_mode="core",
         llm_model="offline-rule-based",
     )

@@ -11,9 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
-
-def repo_root() -> Path:
-    return Path(__file__).resolve().parents[2]
+PACKAGE_ROOT = Path(__file__).resolve().parent
 
 
 @dataclass(frozen=True)
@@ -31,8 +29,8 @@ class ServiceConfig:
     chunk_size: int = 500
     chunk_overlap: int = 80
     embedding_size: int = 48
-    corpus_path: Path = repo_root() / "data" / "starter_corpus"
-    eval_dataset_path: Path = repo_root() / "src" / "sourceqa" / "eval" / "dataset.jsonl"
+    corpus_path: Path = PACKAGE_ROOT / "data" / "starter_corpus"
+    eval_dataset_path: Path = PACKAGE_ROOT / "eval" / "dataset.jsonl"
 
 
 TOGETHER_BASE_URL = "https://api.together.xyz/v1"

@@ -88,7 +88,7 @@ Replace the placeholders with your provider's values. Chat and embeddings share 
 
 ## Add documents
 
-Add `.md` files to `data/starter_corpus/`, or set `CORPUS_PATH`. Include YAML front matter:
+The starter corpus in `src/sourceqa/data/starter_corpus/` and the evaluation dataset are bundled with the package, including wheel and Docker installs. For your own documents, set `CORPUS_PATH` to a directory of `.md` files. Include YAML front matter:
 
 ```markdown
 ---
@@ -122,7 +122,7 @@ make test
 sourceqa eval --output-path reports/eval_report.json
 ```
 
-Tests run offline with in-memory stores. CI checks lint and tests on Python 3.12. See [evaluation](docs/evaluation.md) for the 32-case dataset and results, or [architecture](docs/architecture.md) for the graph and tradeoffs.
+Tests run offline with in-memory stores. [CI](.github/workflows/ci.yml) checks lint and tests on Python 3.12, installing the built wheel and running tests outside the repository to verify bundled data. See [evaluation](docs/evaluation.md) for the 32-case dataset and results, or [architecture](docs/architecture.md) for the graph and tradeoffs.
 
 ## Limitations
 

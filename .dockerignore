@@ -1,0 +1,12 @@
+.git
+.venv
+.idea
+.env
+.mentor-local
+__pycache__
+.pytest_cache
+.ruff_cache
+*.egg-info
+build
+dist
+reports

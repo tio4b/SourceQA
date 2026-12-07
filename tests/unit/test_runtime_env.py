@@ -1,5 +1,4 @@
 import os
-from pathlib import Path
 
 from sourceqa.config import Settings, load_settings
 from sourceqa.runtime import create_runtime
@@ -57,6 +56,18 @@ def test_process_environment_can_override_public_config(monkeypatch) -> None:
     assert settings.langsmith_tracing is True
 
 
+def test_process_environment_can_override_data_paths(tmp_path, monkeypatch) -> None:
+    corpus = tmp_path / "corpus"
+    dataset = tmp_path / "evaluation.jsonl"
+    monkeypatch.setenv("CORPUS_PATH", str(corpus))
+    monkeypatch.setenv("EVAL_DATASET_PATH", str(dataset))
+
+    settings = load_settings(env_file=None)
+
+    assert settings.corpus_path == corpus
+    assert settings.eval_dataset_path == dataset
+
+
 def test_create_runtime_exports_langsmith_environment() -> None:
     original_env = {
         "LANGSMITH_API_KEY": os.environ.get("LANGSMITH_API_KEY"),
@@ -66,7 +77,6 @@ def test_create_runtime_exports_langsmith_environment() -> None:
     }
     settings = Settings(
         qdrant_url=":memory:",
-        corpus_path=Path(__file__).resolve().parents[2] / "data" / "starter_corpus",
         graph_mode="core",
         llm_model="offline-rule-based",
         langsmith_api_key="test-key",

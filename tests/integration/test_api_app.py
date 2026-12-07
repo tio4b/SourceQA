@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from fastapi.testclient import TestClient
 
 from sourceqa.api.app import app, get_runtime
@@ -10,7 +8,6 @@ from sourceqa.runtime import create_runtime
 def test_chat_endpoint_returns_grounded_answer() -> None:
     settings = Settings(
         qdrant_url=":memory:",
-        corpus_path=Path(__file__).resolve().parents[2] / "data" / "starter_corpus",
         graph_mode="core",
         llm_model="offline-rule-based",
     )
@@ -37,7 +34,6 @@ def test_chat_endpoint_returns_grounded_answer() -> None:
 def test_chat_endpoint_returns_503_when_index_is_missing() -> None:
     settings = Settings(
         qdrant_url=":memory:",
-        corpus_path=Path(__file__).resolve().parents[2] / "data" / "starter_corpus",
         graph_mode="core",
         llm_model="offline-rule-based",
     )
